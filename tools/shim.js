@@ -11,7 +11,7 @@ const mkSnap=(c,m)=>({docs:[...m].map(([id,d])=>({id,data:()=>({...d})})),metada
 const mkDoc=(id,d)=>({exists:d!==undefined,id,data:()=>({...d}),metadata:{fromCache:false}});
 
 if(CFG.url&&CFG.anonKey&&window.supabase){
- const sb=window.supabase.createClient(CFG.url,CFG.anonKey);
+ const sb=window.supabase.createClient(CFG.url,CFG.anonKey,{db:{schema:'public'}});
  const cache={notes:new Map(),acts:new Map(),config:new Map()};
  const subs={notes:[],acts:[],config:[]};
  const emit=c=>subs[c].forEach(f=>f());
