@@ -97,3 +97,4 @@ mark{border-radius:4px;padding:0 2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:860px){.nh{padding:14px 12px 8px 16px}.ar{border-radius:12px;margin:6px 8px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:var(--card)}.ar:last-child{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}}
 @media print{header.top,.cfg,.chips,.btn,.toast,.add,.ic{display:none!important}body{background:#fff}.note{box-shadow:none;break-inside:avoid}}
+.ejd .hint{font-size:12px;line-height:1.35}.ejd .inh{font-weight:500;font-style:italic}

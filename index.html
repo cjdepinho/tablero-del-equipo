@@ -141,6 +141,8 @@ h1{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:18px 0 4px;letter-spaci
 .ejd .pop{position:absolute;z-index:30;top:calc(100% + 4px);left:0;min-width:210px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px -8px #0005;padding:6px 10px 8px}
 .ejd .pop label{display:flex;align-items:center;gap:8px;font-size:14px;min-height:34px;cursor:pointer}
 .ar .ejd .pop input{width:17px;height:17px;accent-color:var(--pri);margin:0;display:inline-block;flex:none}.ejd .pop label{justify-content:flex-start;white-space:nowrap}
+.ejd .inh{color:var(--mut);font-weight:500}.ejd .inh::after{content:' (nota)';font-size:11px}
+.ejd .hint{font-size:12px;color:var(--mut);margin:6px 0 0;max-width:220px;white-space:normal}
 .eg{font-size:11.5px;font-weight:700;color:var(--mut);margin-top:6px}
 .ar .est{font-weight:700;color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 .estw small{display:block;font-size:11.5px;color:var(--venc);padding-left:4px;line-height:1.3;font-weight:600}.estw small.cl{color:var(--mut);font-weight:500}
@@ -295,6 +297,7 @@ mark{border-radius:4px;padding:0 2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:860px){.nh{padding:14px 12px 8px 16px}.ar{border-radius:12px;margin:6px 8px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:var(--card)}.ar:last-child{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}}
 @media print{header.top,.cfg,.chips,.btn,.toast,.add,.ic{display:none!important}body{background:#fff}.note{box-shadow:none;break-inside:avoid}}
+.ejd .hint{font-size:12px;line-height:1.35}.ejd .inh{font-weight:500;font-style:italic}
 </style>
 </head>
 <body>
@@ -482,7 +485,9 @@ function noteEst(n,list){
 function noteLate(n,list){if(list.length&&list.every(a=>a.estado==='cumplida'))return 0;const nr=n.fechaLimite;
  if(nr)return T()>nr?diff(nr,T()):0;return list.reduce((x,a)=>a.estado==='cumplida'?x:Math.max(x,actLate(a)),0)}
 function urg(n,list){const p=list.filter(a=>a.estado!=='cumplida').map(a=>a.fin).filter(Boolean);if(!list.length&&n.fechaLimite)p.push(n.fechaLimite);if(!p.length)return'';const d=diff(T(),p.sort()[0]);return d<=0?'var(--rojo)':d<=2?'#d6b13a':'var(--ver)'}
-const respOf=(a,n)=>a.resp||n?.resp||'';
+const ownResp=a=>Array.isArray(a.resp)?a.resp.filter(Boolean):a.resp?[a.resp]:[];
+const respsOf=(a,n)=>{const o=ownResp(a);return o.length?o:(n&&n.resp?[n.resp]:[])};
+const respOf=(a,n)=>respsOf(a,n).join(', ');
 
 /* ---------- filtros ---------- */
 function period(){if(st.per==='semana')return[st.ws,add(st.ws,6)];return null}
@@ -511,7 +516,7 @@ function view(ef){
    }
   }
   if(st.resp){const P=st.resp,nm=n.resp===P;
-   if(st.fActs){const r=list.filter(a=>respOf(a,n)===P||ejOf(a).includes(P));if(!r.length&&!nm)continue;list=r}
+   if(st.fActs){const r=list.filter(a=>respsOf(a,n).includes(P)||ejOf(a).includes(P));if(!r.length&&!nm)continue;list=r}
    else if(!nm)continue}
   if(st.mem){list=list.filter(a=>ejOf(a).includes(st.mem));if(!list.length)continue}
   const est=noteEst(n,all),late=noteLate(n,all),kind=kindOf(n,est,late);
@@ -527,6 +532,9 @@ function hl(t){const s=esc(t);const qs=norm(st.q).split(/\s+/).filter(w=>w.lengt
  const n=norm(t);const marks=[];for(const w of qs){let i=n.indexOf(w);while(i>-1){marks.push([i,i+w.length]);i=n.indexOf(w,i+w.length)}}
  if(!marks.length)return s;marks.sort((a,b)=>a[0]-b[0]);let r='',p=0;for(const[a,b]of marks){if(a<p)continue;r+=esc(String(t).slice(p,a))+'<mark>'+esc(String(t).slice(a,b))+'</mark>';p=b}return r+esc(String(t).slice(p))}
 const respOpts=(v,blank)=>{const names=[...new Set([...leads(),v].filter(Boolean))];return(blank?`<option value="">${blank}</option>`:'')+names.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')};
+function respPick(a,n){const own=ownResp(a);const all=[...new Set([...leads(),...own])];
+ const sum=own.length?esc(own.join(', ')):n.resp?`<span class="inh">${esc(n.resp)}</span>`:'Sin asignar';
+ return`<details class="ejd rsd${own.length?' on':''}"><summary title="${esc(own.join(', ')||(n.resp?n.resp+' (responsable de la nota)':'Sin asignar'))}">${sum}</summary><div class="pop">${all.map(m=>`<label><input type="checkbox" data-f="rspx" value="${esc(m)}"${own.includes(m)?' checked':''}${dis()}> ${esc(m)}</label>`).join('')}${n.resp?`<p class="hint">Sin marcar, usa a ${esc(n.resp)} (responsable de la nota).</p>`:''}</div></details>`}
 function ejPick(a,lead){const sel=ejOf(a);const ord=[...leads()].sort((x,y)=>(x===lead?-1:y===lead?1:0));const seen=new Set();
  let body=ord.filter(l=>teamOf(l).length).map(l=>`<div class="eg">Equipo ${esc(l)}</div>`+teamOf(l).map(m=>{seen.add(m);return`<label><input type="checkbox" data-f="ejx" value="${esc(m)}"${sel.includes(m)?' checked':''}${dis()}> ${esc(m)}</label>`}).join('')).join('');
  const ex=sel.filter(x=>!seen.has(x));if(ex.length)body+='<div class="eg">Otros</div>'+ex.map(m=>`<label><input type="checkbox" data-f="ejx" value="${esc(m)}" checked${dis()}> ${esc(m)}</label>`).join('');
@@ -546,8 +554,8 @@ function actRow(a,n){
  <input type="checkbox" data-f="chk"${a.estado==='cumplida'?' checked':''}${dis()} aria-label="Cumplida">
  <input class="tx" data-f="texto" value="${esc(a.texto)}" placeholder="Describe la actividad…"${dis()} aria-label="Actividad">
  <div class="estw"><select class="est s-${e}" data-f="estado"${dis()} aria-label="Estado">${['sin_iniciar','en_proceso','cumplida'].map(k=>`<option value="${k}"${a.estado===k?' selected':''}>${EST[k]}</option>`).join('')}${e==='retrasada'?'<option disabled selected>Vencida</option>':''}</select>${late?`<small class="${a.estado==='cumplida'?'cl':''}">${late} d de atraso${a.estado==='cumplida'?' al cumplir':''}</small>`:''}</div>
- <select data-f="resp"${dis()} aria-label="Responsable">${respOpts(a.resp||n.resp||'',(a.resp||n.resp)?null:'Sin asignar')}</select>
- ${ejPick(a,respOf(a,n))}
+ ${respPick(a,n)}
+ ${ejPick(a,respsOf(a,n)[0])}
  <input type="date" data-f="inicio" value="${esc(a.inicio||'')}"${dis()} aria-label="Inicio">
  <div class="fin"><input type="date" data-f="fin" value="${esc(a.fin||'')}"${dis()} aria-label="Cumplimiento">${orig?`<small class="og">Reprogramada · orig.: ${fmt(a.finOriginal)}</small>`:''}</div>
  <div class="ev">${evHTML('a',a.id,a)}${canWrite?`<button class="ic" data-delact="${esc(a.id)}" title="Quitar actividad" aria-label="Quitar actividad">${ICON.del}</button>`:''}</div></div>`}
@@ -576,7 +584,7 @@ function noteBlock({n,list,all,est,late,kind},inModal){
   </div>
   <div style="display:flex">${evHTML('n',n.id,n)}${canWrite?`<button class="ic" data-delnote="${esc(n.id)}" title="Eliminar nota" aria-label="Eliminar nota">${ICON.del}</button>`:''}</div>
  </div>
- ${col?'':`<div class="acts"><div class="ar hd"><span></span><span>Actividad</span><span>Estado</span><span>Responsable</span><span>Ejecuta (opcional)</span><span>Inicio</span><span>Cumplimiento</span><span></span></div>
+ ${col?'':`<div class="acts"><div class="ar hd"><span></span><span>Actividad</span><span>Estado</span><span>Responsable(s)</span><span>Ejecuta (opcional)</span><span>Inicio</span><span>Cumplimiento</span><span></span></div>
  ${list.map(a=>actRow(a,n)).join('')}
  ${canWrite?`<button class="add" data-addact="${esc(n.id)}">+ Agregar actividad</button>`:''}</div>`}
  </section>`}
@@ -602,7 +610,7 @@ function ganttHTML(rows){
 
 function avance(rows){
  const by=new Map();const bump=(k,e)=>{if(!by.has(k))by.set(k,{sin_iniciar:0,en_proceso:0,retrasada:0,cumplida:0,t:0});const o=by.get(k);o[e]++;o.t++};
- for(const r of rows)for(const a of r.list){const e=actEst(a);bump('Todo el equipo',e);bump(respOf(a,r.n)||'Sin asignar',e)}
+ for(const r of rows)for(const a of r.list){const e=actEst(a);bump('Todo el equipo',e);const rs=respsOf(a,r.n);(rs.length?rs:['Sin asignar']).forEach(k=>bump(k,e))}
  const rp={};for(const r of rows){const k=reprogN(r.n);if(!k)continue;rp['Todo el equipo']=(rp['Todo el equipo']||0)+k;const o=r.n.resp||'Sin asignar';rp[o]=(rp[o]||0)+k}
  if(!by.size)return'';
  const keys=['Todo el equipo',...[...by.keys()].filter(k=>k!=='Todo el equipo').sort()];
@@ -628,7 +636,7 @@ function render(force){
  $('#lede').textContent=searching?'Se busca en todas las semanas, en títulos, actividades y responsables. Edita directamente en los resultados.':st.per==='semana'?'Se muestran las actividades cuyo intervalo de inicio a cumplimiento cae en esta semana.':st.per==='vencidas'?'Actividades no cumplidas cuyo plazo original ya pasó.':'Todas las notas y actividades registradas.';
  document.querySelectorAll('#per button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===st.per));
  document.querySelectorAll('#vis button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.vis));
- const fr=$('#fResp');const L=[...new Set([...leads(),...[...notes.values()].map(n=>n.resp),...[...acts.values()].map(a=>a.resp)].filter(Boolean))];
+ const fr=$('#fResp');const L=[...new Set([...leads(),...[...notes.values()].map(n=>n.resp),...[...acts.values()].flatMap(ownResp)].filter(Boolean))];
 
  const op=x=>`<option${x===st.resp?' selected':''}>${esc(x)}</option>`;
  fr.innerHTML='<option value="">Todos los responsables</option>'+L.map(op).join('');
@@ -696,7 +704,9 @@ function bindNotes(out){
 out.addEventListener('change',e=>{
  const t=e.target,row=t.closest('[data-a]'),nb=t.closest('[data-n]');
  if(row&&t.dataset.f){const id=row.dataset.a,a=acts.get(id);if(!a)return;const f=t.dataset.f,t0=T();let p={};
-  if(f==='ejx'){const v=[...row.querySelectorAll('[data-f=ejx]:checked')].map(x=>x.value);p={ejecuta:v};const s=row.querySelector('.ejd summary');s.textContent=v.length?v.join(', '):'—';row.querySelector('.ejd').classList.toggle('on',!!v.length);patchAct(id,p);return}
+  if(f==='rspx'){const v=[...row.querySelectorAll('[data-f=rspx]:checked')].map(x=>x.value);const n=notes.get(a.noteId);patchAct(id,{resp:v});const d=row.querySelector('.rsd'),s=d.querySelector('summary');
+   if(v.length)s.textContent=v.join(', ');else s.innerHTML=n&&n.resp?`<span class="inh">${esc(n.resp)}</span>`:'Sin asignar';d.classList.toggle('on',!!v.length);return}
+  if(f==='ejx'){const v=[...row.querySelectorAll('[data-f=ejx]:checked')].map(x=>x.value);p={ejecuta:v};const s=row.querySelector('.ejd:not(.rsd) summary');s.textContent=v.length?v.join(', '):'—';row.querySelector('.ejd:not(.rsd)').classList.toggle('on',!!v.length);patchAct(id,p);return}
   if(f==='chk')p=t.checked?{estado:'cumplida',completadoEl:t0}:{estado:'en_proceso',completadoEl:null};
   else if(f==='estado')p={estado:t.value,completadoEl:t.value==='cumplida'?(a.completadoEl||t0):null};
   else if(f==='inicio'){p={inicio:t.value};if(a.fin&&t.value>a.fin)p.fin=t.value}
@@ -806,7 +816,7 @@ function equipo(){
   else{const old=l;if(!nw||nw===old)return;const eq={...cfg.equipos};eq[nw]=teamOf(old);delete eq[old];
    cfg={...cfg,responsables:leads().map(x=>x===old?nw:x),equipos:eq};saveTeam();
    for(const n of notes.values())if(n.resp===old)await patchNote(n.id,{resp:nw});
-   for(const a of acts.values())if(a.resp===old)await patchAct(a.id,{resp:nw});
+   for(const a of acts.values())if(ownResp(a).includes(old))await patchAct(a.id,{resp:ownResp(a).map(x=>x===old?nw:x)});
    if(st.resp===old)st.resp=nw}
   render(true);draw()})};
  dialog('');draw()}
