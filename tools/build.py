@@ -23,5 +23,8 @@ html = orig.replace(marker, ''.join(parts)+marker)
 old = '''href="/_blob/${encodeURIComponent(o.evId)}"'''
 assert html.count(old)==1
 html = html.replace(old, '''href="${esc(window.__blobUrl?window.__blobUrl(o.evId):'#')}"''')
+css=(root/'tools/mascara.css').read_text(encoding='utf-8'); js=(root/'tools/mascara.js').read_text(encoding='utf-8')
+assert html.count('</head>')==1 and html.count('</body>')==1
+html=html.replace('</head>','<style id="mascara">\n'+css+'</style>\n</head>').replace('</body>','<script>\n'+js+'</script>\n</body>')
 (root/'index.html').write_text(html, encoding='utf-8')
 print('notas',len(notes),'actividades',len(acts),'bytes',len(html.encode()),'supabase','sí' if cfg.get('url') else 'no (modo local)')

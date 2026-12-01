@@ -46,7 +46,8 @@ if(CFG.url&&CFG.anonKey&&window.supabase){
  const assets={upload:async f=>{const safe=f.name.normalize('NFD').replace(/[^\w.\-]+/g,'_');const path=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)+'-'+safe;
   const{error}=await sb.storage.from(BUCKET).upload(path,f,{contentType:f.type||'application/octet-stream'});if(error)throw error;return{id:path}}};
  window.__blobUrl=id=>sb.storage.from(BUCKET).getPublicUrl(id).data.publicUrl;
- window.claude={use:async n=>n==='db'?db:n==='user'?{can:async()=>true}:n==='assets'?assets:null};
+ const downloads={save:async({filename,data})=>{const b=new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
+window.claude={use:async n=>n==='db'?db:n==='user'?{can:async()=>true}:n==='assets'?assets:n==='downloads'?downloads:null};
 }else{
  /* Modo local (sin Supabase configurado) */
  const KEY='tbl-datos-v1';let S;
@@ -63,6 +64,7 @@ if(CFG.url&&CFG.anonKey&&window.supabase){
    update:async d=>{if(c==='config')S.config.equipo={...S.config.equipo,...d};else{const o=(S[c]||{})[id];if(!o){const e=new Error('not found');e.code='not_found';throw e}S[c][id]={...o,...d}}save();notify()},
    delete:async()=>{if(c!=='config'&&S[c])delete S[c][id];save();notify()}}}
  };
- window.claude={use:async n=>n==='db'?db:n==='user'?{can:async()=>true}:null};
+ const downloads={save:async({filename,data})=>{const b=new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
+window.claude={use:async n=>n==='db'?db:n==='user'?{can:async()=>true}:n==='downloads'?downloads:null};
 }
 })();
