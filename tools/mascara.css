@@ -80,10 +80,14 @@ h1{font-size:clamp(28px,3.6vw,40px);margin:26px 0 4px;font-weight:800}
 .card{border-radius:18px!important;box-shadow:var(--sh1);transition:transform .15s,box-shadow .15s;border-top-width:6px}
 .card:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
 .card h3{font-size:17px}
-/* gantt */
-.gantt{border-radius:var(--rad);box-shadow:var(--sh1);border-color:transparent}
-.gb{border-radius:99px;height:12px;top:9px;box-shadow:0 2px 5px -2px color-mix(in srgb,var(--c) 70%,transparent)}
-.gr:hover{background:color-mix(in srgb,var(--pri) 4%,transparent)}
+/* gantt (semanal) y línea de tiempo */
+.gh{border-radius:var(--rad) var(--rad) 0 0;border-color:transparent;box-shadow:var(--sh1)}
+.gw{border-color:transparent;box-shadow:var(--sh1);border-radius:0 0 var(--rad) var(--rad)}
+.gbar{border-radius:99px;box-shadow:0 2px 5px -2px color-mix(in srgb,var(--c) 70%,transparent)}
+.grow:not(.ghd):hover .gl,.grow:not(.ghd):hover{background-color:color-mix(in srgb,var(--pri) 4%,transparent)}
+.tn.venc .mt,.tn.today .mt{box-shadow:var(--sh1)}
+.mt{border-color:transparent;box-shadow:var(--sh1)}
+.tn.today .td b{letter-spacing:-.01em}
 .gt{background:var(--ver);opacity:.8}
 /* diálogos, toast */
 .dlg{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);background:#0a140f66}
