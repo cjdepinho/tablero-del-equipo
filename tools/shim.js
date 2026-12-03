@@ -55,13 +55,13 @@ window.claude={use:async n=>n==='db'?db:n==='user'?{can:async()=>true}:n==='asse
  if(!S)S={corte:SEED.corte,notes:SEED.notes,acts:SEED.acts,config:{equipo:SEED.config}};
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
  const subs=[];const notify=()=>subs.forEach(f=>f());
- const docData=(c,id)=>c==='config'?(id==='equipo'?S.config.equipo:undefined):(S[c]||{})[id];
+ const docData=(c,id)=>c==='config'?S.config[id]:(S[c]||{})[id];
  const db={
   collection:c=>({onSnapshot:ok=>{const f=()=>ok(mkSnap(c,new Map(Object.entries(S[c]||{}))));subs.push(f);setTimeout(f,0);return()=>{}}}),
   doc:p=>{const[c,id]=parse(p);return{
    onSnapshot:ok=>{const f=()=>ok(mkDoc(id,docData(c,id)));subs.push(f);setTimeout(f,0);return()=>{}},
-   set:async d=>{if(c==='config')S.config.equipo=d;else(S[c]=S[c]||{})[id]=d;save();notify()},
-   update:async d=>{if(c==='config')S.config.equipo={...S.config.equipo,...d};else{const o=(S[c]||{})[id];if(!o){const e=new Error('not found');e.code='not_found';throw e}S[c][id]={...o,...d}}save();notify()},
+   set:async d=>{if(c==='config')S.config[id]=d;else(S[c]=S[c]||{})[id]=d;save();notify()},
+   update:async d=>{if(c==='config')S.config[id]={...S.config[id],...d};else{const o=(S[c]||{})[id];if(!o){const e=new Error('not found');e.code='not_found';throw e}S[c][id]={...o,...d}}save();notify()},
    delete:async()=>{if(c!=='config'&&S[c])delete S[c][id];save();notify()}}}
  };
  const downloads={save:async({filename,data})=>{const b=new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
