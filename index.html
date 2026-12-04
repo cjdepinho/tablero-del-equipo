@@ -127,7 +127,7 @@ h1{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:18px 0 4px;letter-spaci
 .ic{border:0;background:none;width:36px;height:36px;border-radius:8px;color:var(--mut);display:inline-grid;place-items:center}
 .ic:hover{background:var(--soft);color:var(--ink)}
 .acts{border-top:1px solid var(--line)}
-.ar{display:grid;grid-template-columns:34px minmax(0,1fr) 112px 118px 124px 126px 134px 72px;gap:6px;align-items:center;padding:6px 14px 6px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.ar{display:grid;grid-template-columns:34px minmax(0,1fr) 112px 118px 124px 126px 134px 100px;gap:6px;align-items:center;padding:6px 14px 6px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
 .ar:last-child{border-bottom:0}
 .ar.hd{font-size:12px;color:var(--mut);font-weight:600;padding-top:8px;padding-bottom:2px}
 .ar input[type=checkbox]{width:20px;height:20px;accent-color:var(--pri);margin:0 auto;display:block}
@@ -216,6 +216,11 @@ mark{background:var(--amb);color:inherit;border-radius:3px}
 .mtt{font-weight:700;font-size:16px;line-height:1.35}.mt.done .mtt{text-decoration:line-through;color:var(--mut)}
 .mtn{border:0;background:none;padding:2px 0;color:var(--pri);font-size:13.5px;text-align:left;min-height:28px;text-decoration:underline;text-underline-offset:2px}
 .mtm{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut)}.mtm .lt{color:var(--venc);font-weight:700}
+.ar .ev{gap:2px}.cmi{position:relative}.cmi b{position:absolute;top:1px;right:0;font-size:10px;background:var(--pri);color:#fff;border-radius:999px;min-width:15px;height:15px;line-height:15px;text-align:center;padding:0 3px}.cmi.has{color:var(--pri)}
+.cmb{grid-column:2/-1;margin-top:-8px;justify-self:start;display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--mut);font-size:13px;font-weight:700;padding:2px 0;min-height:30px;cursor:pointer}.cmb.has{color:var(--pri)}.cmb svg{width:15px;height:15px}
+.cmp{grid-column:1/-1;background:color-mix(in srgb,var(--soft) 55%,var(--card));border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:2px 0 4px}.mt .cmp{grid-column:2/-1}
+.cml{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:6px}.cml li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 34px 7px 10px}.cml p{margin:0;font-size:14px;white-space:pre-wrap;color:var(--ink)}.cml small{color:var(--mut);font-size:12px}.cmx{position:absolute;top:3px;right:3px;font-size:18px;color:var(--mut)}
+.cmf{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.cmf textarea{flex:1 1 260px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;font-size:14px;background:var(--card);color:var(--ink);resize:vertical}.cmf .btn{min-height:40px}.cmw{min-height:40px}
 .mts{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.mts select{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;padding:4px 26px 4px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;min-height:30px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center}.mts select:focus-visible{outline:2px solid var(--pri);outline-offset:2px}.mts .vt{font-size:11.5px;font-weight:700;color:var(--venc)}
 .cdq{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--ver);font-weight:700}.cdq button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 11px;min-height:28px;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer}.cdq button[aria-pressed=true]{background:var(--ver);border-color:var(--ver);color:#fff}.cdq input{min-height:28px;font-size:12px;padding:0 4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 .ft2{width:100%;border-collapse:collapse;font-size:14px}.ft2 td{padding:6px 8px;border-bottom:1px solid var(--line)}.ft2 td:last-child{width:44px}
@@ -262,6 +267,7 @@ mark{background:var(--amb);color:inherit;border-radius:3px}
 }
 @media(max-width:560px){.bar1 .btn span{display:none}.search kbd{display:none}h1{margin-top:16px}}
 @media(prefers-reduced-motion:no-preference){.note,.card{transition:box-shadow .2s}}
+@media(max-width:600px){.mt>.cmb,.mt>.cmp{order:5}.mt>.cmp{grid-column:1/-1}}
 </style>
 <style id="mascara">
 /* MÁSCARA v2 — capa visual sobre el HTML original (no toca la lógica). */
@@ -524,7 +530,7 @@ const fmt=s=>{if(!s)return'—';const d=D(s);return d.getUTCDate()+' '+MES[d.get
 const fmtL=s=>{const d=D(s);return d.getUTCDate()+' de '+MESL[d.getUTCMonth()]};
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const ICON={pen:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+const ICON={cmt:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',pen:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
  del:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
  clip:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7L9.2 17.2a1.7 1.7 0 0 1-2.4-2.4L14.5 7"/></svg>',
  file:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>'};
@@ -623,6 +629,13 @@ function evHTML(kind,id,o){
  let h='';if(!o.evId&&o.evName)h+=`<span class="ic" title="Evidencia en el tablero anterior: ${esc(o.evName)}" style="opacity:.55">${ICON.file}</span>`;if(o.evId)h+=`<a href="${esc(window.__blobUrl?window.__blobUrl(o.evId):'#')}" target="_blank" rel="noopener" title="${esc(o.evName||'Evidencia')}" aria-label="Ver evidencia">${ICON.file}</a>`;
  if(assets&&canWrite)h+=`<button class="ic" data-up="${kind}:${esc(id)}" title="${o.evId?'Cambiar evidencia':'Adjuntar evidencia'}" aria-label="Adjuntar evidencia">${ICON.clip}</button>`;return h}
 
+const cmOpen=new Set();
+const cmsOf=a=>Array.isArray(a.comentarios)?a.comentarios:[];
+const fmtTs=ts=>{try{return new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(ts))}catch(e){return''}};
+function cmBtn(a,big){const k=cmsOf(a).length;return`<button class="${big?'cmb':'ic cmi'}${k?' has':''}" data-cmt="${esc(a.id)}" aria-expanded="${cmOpen.has(a.id)}" title="Comentarios" aria-label="Comentarios (${k})">${ICON.cmt}${big?` Comentarios${k?' ('+k+')':''}`:k?`<b>${k}</b>`:''}</button>`}
+function cmPanel(a){if(!cmOpen.has(a.id))return'';const L=cmsOf(a);const people=[...new Set([...leads(),...members()])];
+ return`<div class="cmp" data-cmp="${esc(a.id)}">${L.length?`<ul class="cml">${L.map((c,i)=>`<li><p>${esc(c.t)}</p><small>${esc(c.por||'Sin nombre')} · ${fmtTs(c.el)}${c.est?' · '+esc(EST[c.est]||''):''}</small>${canWrite?`<button class="ic cmx" data-cmdel="${esc(a.id)}:${i}" title="Borrar comentario" aria-label="Borrar comentario">×</button>`:''}</li>`).join('')}</ul>`:'<p class="count">Sin comentarios todavía. Explica aquí avances, bloqueos o por qué cambió una fecha.</p>'}
+ ${canWrite?`<div class="cmf">${st.yo?'':`<select class="f cmw" aria-label="¿Quién comenta?"><option value="">¿Quién comenta?</option>${people.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`}<textarea rows="2" class="cmt" placeholder="Escribe un comentario sobre el avance…" aria-label="Nuevo comentario"></textarea><button class="btn pri" data-cmadd="${esc(a.id)}">Agregar</button></div>`:''}</div>`}
 function actRow(a,n){
  const e=actEst(a),late=actLate(a),orig=a.finOriginal&&a.finOriginal!==a.fin;
  return`<div class="ar${a.estado==='cumplida'?' done':''}" data-a="${esc(a.id)}">
@@ -633,7 +646,7 @@ function actRow(a,n){
  ${ejPick(a,respsOf(a,n)[0])}
  <input type="date" data-f="inicio" value="${esc(a.inicio||'')}"${dis()} aria-label="Inicio">
  <div class="fin">${a.estado==='cumplida'?`<input type="date" data-f="completadoEl" value="${esc(a.completadoEl||'')}" max="${T()}"${dis()} aria-label="Fecha real de cumplimiento" title="Fecha real en que se cumplió">`:`<input type="date" data-f="fin" value="${esc(a.fin||'')}"${dis()} aria-label="Cumplimiento">${orig?`<small class="og">Reprogramada · orig.: ${fmt(a.finOriginal)}</small>`:''}`}</div>
- <div class="ev">${evHTML('a',a.id,a)}${canWrite?`<button class="ic" data-delact="${esc(a.id)}" title="Quitar actividad" aria-label="Quitar actividad">${ICON.del}</button>`:''}</div></div>`}
+ <div class="ev">${cmBtn(a)}${evHTML('a',a.id,a)}${canWrite?`<button class="ic" data-delact="${esc(a.id)}" title="Quitar actividad" aria-label="Quitar actividad">${ICON.del}</button>`:''}</div>${cmPanel(a)}</div>`}
 
 function reprogBadge(n){const k=reprogN(n);if(!k)return'';const hs=(n.reprogs||[]).map(r=>`${fmt(r.de)} → ${fmt(r.a)} (el ${fmt(r.el)})`).join('\n');
  return`<span class="pill rp" title="${esc(hs||'Reprogramada (registro del tablero anterior)')}">Reprogramada ${k} ${k===1?'vez':'veces'}</span>`}
@@ -807,7 +820,7 @@ function renderMis(){
   return`<div class="mt${a.estado==='cumplida'?' done':''}" data-a="${esc(a.id)}"><input type="checkbox" data-f="chk"${a.estado==='cumplida'?' checked':''}${dis()} aria-label="Marcar como cumplida">
   <div class="mtx"><div class="mtt">${hl(a.texto||'(sin texto)')}</div><button class="mtn" data-open="${esc(n.id)}">${esc(n.titulo||'(sin título)')}</button>
   <div class="mtm">${a.estado==='cumplida'?`<span class="cdq">Cumplida <button data-cd="0" aria-pressed="${a.completadoEl===T()}"${dis()}>Hoy</button><button data-cd="-1" aria-pressed="${a.completadoEl===add(T(),-1)}"${dis()}>Ayer</button><input type="date" data-f="completadoEl" value="${esc(a.completadoEl||'')}" max="${T()}"${dis()} aria-label="Otra fecha de cumplimiento"></span>${actLate(a)?`<span class="lt">${actLate(a)} d de atraso al cumplir</span>`:'<span>a tiempo</span>'}`:a.fin?`<span>Vence ${fmt(a.fin)}</span>`:'<span>Sin fecha</span>'}${late&&a.estado!=='cumplida'?`<span class="lt">${late} d de atraso</span>`:''}<span>${rs.includes(st.yo)?'Responsable':'Ejecuta'}${rs.length>1||ej.length>(ej.includes(st.yo)?1:0)?' con '+esc([...rs,...ej].filter(z=>z!==st.yo).join(', ')):''}</span></div></div>
-  <div class="mts s-${a.estado==='cumplida'?'cumplida':e==='retrasada'?'retrasada':a.estado||'sin_iniciar'}"><select data-f="estado"${dis()} aria-label="Estado de la actividad">${['sin_iniciar','en_proceso','cumplida'].map(k=>`<option value="${k}"${(a.estado||'sin_iniciar')===k?' selected':''}>${EST[k]}</option>`).join('')}</select>${e==='retrasada'?'<span class="vt">Vencida</span>':''}</div></div>`};
+  <div class="mts s-${a.estado==='cumplida'?'cumplida':e==='retrasada'?'retrasada':a.estado||'sin_iniciar'}"><select data-f="estado"${dis()} aria-label="Estado de la actividad">${['sin_iniciar','en_proceso','cumplida'].map(k=>`<option value="${k}"${(a.estado||'sin_iniciar')===k?' selected':''}>${EST[k]}</option>`).join('')}</select>${e==='retrasada'?'<span class="vt">Vencida</span>':''}</div>${cmBtn(a,true)}${cmPanel(a)}</div>`};
  const sec=(k,tt,cls)=>G[k].length?`<section class="mg ${cls||''}"><h3>${tt} <b>${G[k].length}</b></h3>${G[k].map(row).join('')}</section>`:'';
  const pend=[...G.venc,...G.hoy,...G.sem,...G.mas,...G.sin].filter(x=>x.a.estado!=='cumplida').length;
  if(st.misv==='tl'){o.innerHTML=pick+timeline(G,row);$('#cnt').textContent=`${pend} pendiente${pend===1?'':'s'}`;bindYo();return}
@@ -962,7 +975,7 @@ out.addEventListener('change',e=>{
  if(nb&&t.dataset.nf){const id=nb.dataset.n,n=notes.get(id);const f=t.dataset.nf;const p={[f]:f==='titulo'?t.value.trim():t.value};
   if(f==='fechaLimite'){const v=t.value;if(autoOn(n)||!n.fechaOriginal){p.fechaOriginal=v}else if(v&&n.fechaLimite&&v!==n.fechaLimite){p.reprogs=[...(n.reprogs||[]),{de:n.fechaLimite,a:v,el:T()}];p.reprog=reprogN(n)+1}p.autoFecha=false}patchNote(id,p);if(f!=='titulo')render(true)}
 });
-out.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.tx,.ttl')){e.preventDefault();const row=e.target.closest('[data-a]');e.target.blur();if(row){const a=acts.get(row.dataset.a);a&&setTimeout(()=>addAct(a.noteId),60)}}});
+out.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&e.target.matches('.cmp textarea')){e.preventDefault();const b=e.target.closest('.cmp').querySelector('[data-cmadd]');b&&b.click();return}if(e.key==='Enter'&&e.target.matches('.tx,.ttl')){e.preventDefault();const row=e.target.closest('[data-a]');e.target.blur();if(row){const a=acts.get(row.dataset.a);a&&setTimeout(()=>addAct(a.noteId),60)}}});
 out.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.tog){const id=b.dataset.tog;const S=st.compact?st.expanded:st.collapsed;S.has(id)?S.delete(id):S.add(id);render(true)}
@@ -971,6 +984,13 @@ out.addEventListener('click',e=>{
  else if(b.dataset.delnote)confirmDel(b.dataset.delnote);
  else if(b.dataset.up){upTarget=b.dataset.up;$('#file').value='';$('#file').click()}
  else if(b.dataset.open){openNote(b.dataset.open)}
+ else if(b.dataset.cmt){const id=b.dataset.cmt;cmOpen.has(id)?cmOpen.delete(id):cmOpen.add(id);render(true);const ta=document.querySelector(`[data-cmp="${CSS.escape(id)}"] textarea`);ta&&cmOpen.has(id)&&ta.focus()}
+ else if(b.dataset.cmadd){const id=b.dataset.cmadd,a=acts.get(id),P=b.closest('.cmp');if(!a||!P)return;const ta=P.querySelector('textarea'),txt=ta.value.trim();
+  const w=P.querySelector('.cmw');if(w&&w.value){st.yo=w.value;saveUI()}const por=st.yo||'';
+  if(!txt){ta.focus();return}if(!por){toast('Elige quién comenta.');w&&w.focus();return}
+  patchAct(id,{comentarios:[...cmsOf(a),{t:txt,por,el:Date.now(),est:actEst(a)}]});ta.value='';render(true);toast('Comentario agregado')}
+ else if(b.dataset.cmdel){const[id,i]=b.dataset.cmdel.split(':');const a=acts.get(id);if(!a)return;const L=[...cmsOf(a)];const[gone]=L.splice(+i,1);patchAct(id,{comentarios:L});render(true);
+  toast('Comentario borrado',()=>{const c=acts.get(id);if(!c)return;const M=[...cmsOf(c)];M.splice(+i,0,gone);patchAct(id,{comentarios:M});render(true)})}
  else if(b.dataset.cd!=null){const r=b.closest('[data-a]');if(r&&acts.get(r.dataset.a)){patchAct(r.dataset.a,{completadoEl:add(T(),+b.dataset.cd)});render(true)}}
  else if('new'in b.dataset&&b.tagName==='BUTTON'&&!b.dataset.addm)newNote();
 });
@@ -1052,13 +1072,13 @@ async function excel(ev){
   const[X,dl]=await Promise.all([loadXLSX(),claude.use('downloads')]);
   if(!dl)throw{code:'unavailable'};
   const rows=view();
-  const A=[['Nota','Responsable nota','Fecha límite vigente','Actividad','Responsable','Ejecuta','Estado','Inicio','Cumplimiento','Fecha original','Completado el','Días de atraso','Evidencia']];
-  for(const r of rows)for(const a of r.list)A.push([r.n.titulo,r.n.resp||'',dd(r.n.fechaLimite),a.texto,respOf(a,r.n),ejTxt(a),EST[actEst(a)],dd(a.inicio),dd(a.fin),dd(a.finOriginal),dd(a.completadoEl),actLate(a)||0,a.evName||'']);
+  const A=[['Nota','Responsable nota','Fecha límite vigente','Actividad','Responsable','Ejecuta','Estado','Inicio','Cumplimiento','Fecha original','Completado el','Días de atraso','Evidencia','Comentarios']];
+  for(const r of rows)for(const a of r.list)A.push([r.n.titulo,r.n.resp||'',dd(r.n.fechaLimite),a.texto,respOf(a,r.n),ejTxt(a),EST[actEst(a)],dd(a.inicio),dd(a.fin),dd(a.finOriginal),dd(a.completadoEl),actLate(a)||0,a.evName||'',cmsOf(a).map(c=>`[${fmtTs(c.el)} · ${c.por||''}] ${c.t}`).join('\n')]);
   const N=[['Nota','Responsable','Estado','Días de atraso','Fecha límite original','Fecha límite vigente','Veces reprogramada','Actividades','Cumplidas']];
   for(const r of rows)N.push([r.n.titulo,r.n.resp||'',EST[r.est],r.late||0,dd(r.n.fechaOriginal),dd(r.n.fechaLimite),reprogN(r.n),r.all.length,r.all.filter(a=>a.estado==='cumplida').length]);
   const wb=X.utils.book_new();
   const mk=(aoa,w)=>{const ws=X.utils.aoa_to_sheet(aoa,{cellDates:true,dateNF:'dd/mm/yyyy'});ws['!cols']=w.map(x=>({wch:x}));ws['!autofilter']={ref:ws['!ref']};return ws};
-  X.utils.book_append_sheet(wb,mk(A,[40,14,12,50,14,14,12,11,12,12,12,9,24]),'Actividades');
+  X.utils.book_append_sheet(wb,mk(A,[40,14,12,50,14,14,12,11,12,12,12,9,24,60]),'Actividades');
   X.utils.book_append_sheet(wb,mk(N,[50,14,12,9,14,14,12,10,10]),'Notas');
   const buf=X.write(wb,{bookType:'xlsx',type:'array',cellDates:true});
   await dl.save({filename:`tablero_equipo_${T()}.xlsx`,data:new Uint8Array(buf)});
