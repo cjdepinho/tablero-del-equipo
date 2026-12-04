@@ -174,7 +174,7 @@ mark{background:var(--amb);color:inherit;border-radius:3px}
 .gl{position:sticky;left:0;z-index:2;width:330px;flex:none;background:var(--card);border-right:1px solid var(--line);padding:9px 12px 9px 16px;display:flex;flex-direction:column;gap:2px}
 .gl small{font-size:11.5px;color:var(--mut)}.ga{padding-left:30px}.ga span{font-size:13.5px;line-height:1.35}.ga span.ok{color:var(--ink)}
 .glt{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}.glt b{font-size:13.5px;line-height:1.3}.glt .ic{width:28px;height:28px;flex:none}
-.gnote .gl{background:color-mix(in srgb,var(--soft) 55%,var(--card))}.gnote.venc .gl{background:var(--lila)}.gnote.hoy .gl{box-shadow:inset 4px 0 0 var(--ambF)}
+.gnote .gl,.gnote .gtr{background-color:color-mix(in srgb,var(--soft) 55%,var(--card))}.gnote.venc .gl,.gnote.venc .gtr{background-color:var(--lila)}.gnote.hoy .gl{box-shadow:inset 4px 0 0 var(--ambF)}
 .gtr{position:relative;flex:none;background-image:repeating-linear-gradient(90deg,transparent 0 51px,color-mix(in srgb,var(--line) 80%,transparent) 51px 52px)}
 .ghd{position:sticky;top:0;z-index:3;background:var(--soft)}.ghd .gl{background:var(--soft);justify-content:center;font-size:13px}
 .ghd .gtr{height:52px;background:none}.gday{position:absolute;top:0;width:52px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--mut);border-left:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
@@ -198,7 +198,7 @@ mark{background:var(--amb);color:inherit;border-radius:3px}
 .hl1{color:var(--pri);border-bottom:3px solid color-mix(in srgb,var(--pri) 35%,transparent)}
 .yo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px}
 .tln{position:relative;margin:6px 0 18px}
-@media(max-width:600px){.mt{grid-template-columns:30px minmax(0,1fr);padding:10px}.mt>.pill{grid-column:2;justify-self:start;order:3}}
+@media(max-width:600px){.mt{grid-template-columns:30px minmax(0,1fr);padding:10px}.mt>.pill,.mt>.mts{grid-column:2;justify-self:start;order:3;flex-direction:row;align-items:center}}
 .tn{display:grid;grid-template-columns:118px 26px minmax(0,1fr);gap:0 10px;position:relative}
 .tln::before{content:'';position:absolute;left:140px;top:14px;bottom:14px;width:2px;background:var(--line)}
 .td{text-align:right;padding-top:12px;display:flex;flex-direction:column}.td b{font-size:16px}.td small{color:var(--mut);font-size:12.5px}.td .thol{color:var(--ambF);font-weight:700}
@@ -216,6 +216,8 @@ mark{background:var(--amb);color:inherit;border-radius:3px}
 .mtt{font-weight:700;font-size:16px;line-height:1.35}.mt.done .mtt{text-decoration:line-through;color:var(--mut)}
 .mtn{border:0;background:none;padding:2px 0;color:var(--pri);font-size:13.5px;text-align:left;min-height:28px;text-decoration:underline;text-underline-offset:2px}
 .mtm{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut)}.mtm .lt{color:var(--venc);font-weight:700}
+.mts{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.mts select{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;padding:4px 26px 4px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;min-height:30px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center}.mts select:focus-visible{outline:2px solid var(--pri);outline-offset:2px}.mts .vt{font-size:11.5px;font-weight:700;color:var(--venc)}
+.cdq{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--ver);font-weight:700}.cdq button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 11px;min-height:28px;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer}.cdq button[aria-pressed=true]{background:var(--ver);border-color:var(--ver);color:#fff}.cdq input{min-height:28px;font-size:12px;padding:0 4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 .ft2{width:100%;border-collapse:collapse;font-size:14px}.ft2 td{padding:6px 8px;border-bottom:1px solid var(--line)}.ft2 td:last-child{width:44px}
 .pill.nl{background:var(--amb);color:var(--ink)}
 .addf input,.addf select{border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px;background:var(--bg);font-size:15px}.addf #fN{flex:1;min-width:180px}
@@ -499,35 +501,61 @@ function ganttHTML(rows){
   return`<span class="gbar thin s-${r.est}" style="left:${i*DW+3}px;width:${(j-i+1)*DW-6}px">${r.est==='cumplida'?'✓':''}</span>`};
  const tl=ti>-1?`<span class="gtd" style="left:${ti*DW+DW/2}px"></span>`:'';
  let H=`<div class="gh"><div><h2>Gantt general · ${st.per==='semana'&&!st.q.trim()?'Semana del '+fmtL(st.ws):'Todas las semanas'}</h2><p class="count">${fmt(days[0])} — ${fmt(days[days.length-1])} · ${days[0].slice(0,4)} · Lunes a viernes</p></div>
- <div class="ghr"><select class="f" id="gWeek" aria-label="Ir a la semana">${weeks.map(w=>`<option value="${w}"${w===st.gw?' selected':''}>${D(w).getUTCDate()} al ${fmtL(add(w,6))}</option>`).join('')}</select><button class="btn pri" id="gPdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg>Exportar semana (PDF)</button></div></div>
+ <div class="ghr"><select class="f" id="gWeek" aria-label="Ir a la semana" title="El PDF incluye 4 semanas desde la elegida">${weeks.map(w=>`<option value="${w}"${w===st.gw?' selected':''}>${D(w).getUTCDate()} al ${fmtL(add(w,6))}</option>`).join('')}</select><button class="btn pri" id="gPdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg>Exportar Gantt (PDF)</button></div></div>
  <div class="gw" id="gw"><div class="gg" style="width:${GL+W}px">
  <div class="grow ghd"><div class="gl"><b>Nota / actividad · responsable</b></div><div class="gtr" style="width:${W}px">${days.map((d,k)=>`<div class="gday${d===t?' today':''}${k&&monday(d)!==monday(days[k-1])?' wk':''}" style="left:${k*DW}px"><small>${DOW[D(d).getUTCDay()]}</small><b>${D(d).getUTCDate()} ${MES[D(d).getUTCMonth()]}.</b></div>`).join('')}</div></div>`;
  for(const r of rows){const done=r.all.filter(a=>a.estado==='cumplida').length;const ds=r.list.flatMap(a=>[a.inicio,a.fin]).filter(Boolean).sort();
   H+=`<div class="grow gnote ${r.kind||''}"><div class="gl"><div class="glt"><b>${hl(r.n.titulo||'(sin título)')}</b><button class="ic" data-open="${esc(r.n.id)}" title="Editar nota" aria-label="Editar nota">${ICON.pen}</button></div><small>${esc(r.n.resp||'Sin responsable')} · ${rangoTxt(ds[0],ds[ds.length-1])} · ${done}/${r.all.length} tareas cumplidas · <span class="c-${r.est}">${EST[r.est]}${r.late?' '+r.late+' d':''}</span></small></div><div class="gtr" style="width:${W}px">${tl}${nbar(r)}</div></div>`;
   for(const a of r.list){const e=actEst(a);H+=`<div class="grow"><div class="gl ga"><span class="${a.estado==='cumplida'?'ok':''}">${a.estado==='cumplida'?'✓ ':''}${hl(a.texto||'(sin texto)')}</span><small>${esc(respOf(a,r.n)||'—')}${ejOf(a).length?' ('+esc(ejTxt(a))+')':''} · ${rangoTxt(a.inicio,a.fin)} · <span class="c-${e}">${EST[e]}</span></small></div><div class="gtr" style="width:${W}px">${tl}${bar(a)}</div></div>`}}
- return H+`</div></div><div class="lg2 glg"><span><i class="lgb"></i>Duración con inicio y cumplimiento</span><span><i class="gd s-sin_iniciar" style="position:static;display:inline-block"></i>Hito sin fecha de inicio</span><span>✓ Cumplida</span><span><i class="gtd" style="position:static;display:inline-block;height:12px"></i>Hoy</span><span><i class="dot bg s-retrasada"></i>Vencida</span><span><i class="dot bg s-en_proceso"></i>En proceso</span></div>`}
+ return H+`</div></div><div class="lg2 glg"><span><i class="lgb"></i>Duración de la actividad</span><span><i class="lgb" style="height:4px"></i>Periodo total de la nota</span><span><i class="gd s-sin_iniciar" style="position:static;display:inline-block"></i>Hito sin fecha de inicio</span><span>✓ Cumplida</span><span><i class="gtd" style="position:static;display:inline-block;height:12px"></i>Hoy</span><span><i class="dot bg s-retrasada"></i>Vencida</span><span><i class="dot bg s-en_proceso"></i>En proceso</span></div>`}
 function bindGantt(rows){const gw=$('#gw');if(!gw)return;const days=ganttDays(rows);
  const go=()=>{const i=days.findIndex(d=>d>=st.gw);if(i>-1)gw.scrollLeft=Math.max(0,i*DW)};go();
  $('#gWeek').onchange=e=>{st.gw=e.target.value;go()};
  $('#gPdf').onclick=ev=>ganttPdf(ev,rows)}
 async function ganttPdf(ev,rows){const btn=ev.currentTarget;const old=btn.innerHTML;
  try{btn.textContent='Preparando…';const[J,dl]=await Promise.all([loadPDF(),claude.use('downloads')]);if(!dl)throw{code:'unavailable'};
-  const ws=st.gw,days=[0,1,2,3,4].map(k=>add(ws,k));const clean=s=>String(s??'').replace(/[→–—]/g,'-').replace(/[“”]/g,'"');
-  const doc=new J({orientation:'portrait',unit:'mm',format:'a4'});const M=10;
-  doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text('Gantt semanal · '+D(ws).getUTCDate()+' al '+fmtL(add(ws,4)),M,15);
-  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(100);doc.text(clean($('#h1').textContent)+' · Generado el '+fmtL(T()),M,21);doc.setTextColor(0);
-  const COL={cumplida:[169,199,154],en_proceso:[244,196,140],retrasada:[205,180,230],sin_iniciar:[210,210,205]};
-  const body=[];const meta=[];
-  for(const r of rows){const L=r.list.filter(a=>ovl(a,days[0],days[4])||(!a.inicio&&a.fin&&a.fin>=days[0]&&a.fin<=days[4]));if(!L.length)continue;
-   body.push([{content:clean(r.n.titulo)+'  ('+clean(r.n.resp||'-')+')',colSpan:6,styles:{fontStyle:'bold',fillColor:[238,236,228]}}]);meta.push(null);
-   for(const a of L){body.push([clean(a.texto)+(a.estado==='cumplida'?' (cumplida)':'')+'\n'+clean(respOf(a,r.n)),'','','','','']);meta.push(a)}}
-  if(!body.length){toast('No hay actividades en esa semana.');return}
-  doc.autoTable({startY:25,margin:{left:M,right:M},head:[['Actividad · responsable',...days.map(d=>DOW[D(d).getUTCDay()]+' '+D(d).getUTCDate())]],body,
-   styles:{fontSize:8,cellPadding:1.6,valign:'middle',lineColor:[225,222,214],lineWidth:.1},headStyles:{fillColor:[36,71,59],textColor:255,halign:'center'},columnStyles:{0:{cellWidth:85}},
-   didParseCell:d=>{if(d.section!=='body'||d.column.index===0)return;const a=meta[d.row.index];if(!a)return;const day=days[d.column.index-1];const i=a.inicio||a.fin,f=a.fin||a.inicio;
-    if(i&&i<=day&&f>=day){const e=a.estado==='cumplida'?'cumplida':actEst(a);d.cell.styles.fillColor=COL[e];if(a.estado==='cumplida'&&day===f){d.cell.text=['OK'];d.cell.styles.halign='center';d.cell.styles.fontSize=7}}}});
-  await dl.save({filename:`gantt_semana_${ws}.pdf`,data:new Uint8Array(doc.output('arraybuffer'))});toast('PDF del Gantt listo');
- }catch(e){if(e&&e.code==='declined'){}else toast('No se pudo generar el PDF aquí. Intenta desde el navegador de la computadora.')}finally{btn.innerHTML=old}}
+  const ws=st.gw,NW=4,days=[];for(let d=ws;d<=add(ws,7*NW-1);d=add(d,1))if(isWk(d))days.push(d);const d0=days[0],d1=days[days.length-1];
+  const clean=s=>String(s??'').replace(/[→–—]/g,'-').replace(/[“”]/g,'"').replace(/✓/g,'');
+  const doc=new J({orientation:'landscape',unit:'mm',format:'a4'});const PW=297,PH=210,M=10,LW=88,GX=M+LW,GW=PW-2*M-LW,dw=GW/days.length,BOT=PH-16;
+  const COL={cumplida:[127,174,116],en_proceso:[240,170,100],retrasada:[176,140,214],sin_iniciar:[196,196,190]};
+  const NB=[240,238,231],NV=[238,229,248],LN=[225,222,214],PRI=[36,71,59],t=T(),ti=days.indexOf(t);
+  const xs=(i,f)=>{const a=gIdx(days,i,1),b=gIdx(days,f,-1);return b<a?null:[GX+a*dw,(b-a+1)*dw]};
+  const R=[];for(const r of rows){const L=r.list.filter(a=>ovl(a,d0,d1)||(!a.inicio&&a.fin&&a.fin>=d0&&a.fin<=d1));if(!L.length)continue;R.push({r,L})}
+  if(!R.length){toast('No hay actividades en esas semanas.');return}
+  let y,pg=0;
+  const header=()=>{pg++;doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(30);doc.text('Gantt general · '+D(d0).getUTCDate()+' '+MES[D(d0).getUTCMonth()]+'. al '+fmtL(d1),M,13);
+   doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(110);doc.text(clean($('#h1').textContent)+' · Lunes a viernes · Generado el '+fmtL(t),M,18.5);doc.text('Pág. '+pg,PW-M,18.5,{align:'right'});
+   y=23;doc.setFillColor(...PRI);doc.rect(M,y,PW-2*M,12,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('Nota / actividad · responsable',M+2,y+7.5);
+   for(let w=0;w<NW;w++){const k=days.findIndex(d=>monday(d)===add(ws,7*w));if(k<0)continue;doc.setFontSize(7);doc.text('Semana del '+D(days[k]).getUTCDate()+' '+MES[D(days[k]).getUTCMonth()]+'.',GX+k*dw+1.2,y+4)}
+   days.forEach((d,k)=>{if(d===t){doc.setFillColor(70,110,95);doc.rect(GX+k*dw,y+5.5,dw,6.5,'F')}doc.setFont('helvetica','normal');doc.setFontSize(6.3);doc.setTextColor(255);doc.text(DOW[D(d).getUTCDay()].charAt(0).toUpperCase()+' '+D(d).getUTCDate(),GX+k*dw+dw/2,y+10,{align:'center'})});
+   y+=12;doc.setTextColor(0)};
+  const grid=(y0,h,bg)=>{if(bg){doc.setFillColor(...bg);doc.rect(M,y0,PW-2*M,h,'F')}doc.setDrawColor(...LN);doc.setLineWidth(.1);
+   days.forEach((d,k)=>{const x=GX+k*dw;if(k&&monday(d)!==monday(days[k-1])){doc.setDrawColor(150,150,140);doc.setLineWidth(.35)}else{doc.setDrawColor(...LN);doc.setLineWidth(.1)}doc.line(x,y0,x,y0+h)});
+   doc.setDrawColor(...LN);doc.setLineWidth(.1);doc.line(M,y0+h,PW-M,y0+h);
+   if(ti>-1){doc.setDrawColor(...PRI);doc.setLineWidth(.4);doc.line(GX+ti*dw+dw/2,y0,GX+ti*dw+dw/2,y0+h)}};
+  const lab=(txt,sub,bold,ind)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(bold?7.6:7.2);const L1=doc.splitTextToSize(clean(txt),LW-4-ind).slice(0,2);doc.setFontSize(6.3);const L2=doc.splitTextToSize(clean(sub),LW-4-ind).slice(0,1);return{L1,L2,h:Math.max(8,L1.length*3.2+L2.length*2.9+2.6)}};
+  const draw=(o,y0,ind,bold,sc)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(bold?7.6:7.2);doc.setTextColor(25);doc.text(o.L1,M+2+ind,y0+3.6);doc.setFont('helvetica','normal');doc.setFontSize(6.3);doc.setTextColor(...(sc||[110,110,110]));doc.text(o.L2,M+2+ind,y0+3.6+o.L1.length*3.2);doc.setTextColor(0)};
+  header();
+  for(const{r,L}of R){const done=r.all.filter(a=>a.estado==='cumplida').length;const ds=r.list.flatMap(a=>[a.inicio,a.fin]).filter(Boolean).sort();
+   const nl=lab(r.n.titulo||'(sin título)',(r.n.resp||'Sin responsable')+' · '+rangoTxt(ds[0],ds[ds.length-1])+' · '+done+'/'+r.all.length+' cumplidas · '+EST[r.est]+(r.late?' '+r.late+' d':''),true,0);
+   const al=L.map(a=>({a,o:lab(a.texto||'(sin texto)',(respOf(a,r.n)||'-')+(ejOf(a).length?' ('+ejTxt(a)+')':'')+' · '+rangoTxt(a.inicio,a.fin)+' · '+EST[actEst(a)],false,4)}));
+   if(y+nl.h+(al[0]?al[0].o.h:0)>BOT){doc.addPage();header()}
+   grid(y,nl.h,r.est==='retrasada'?NV:NB);draw(nl,y,0,true,r.est==='retrasada'?[110,70,160]:null);
+   if(ds.length){const x=xs(ds[0],ds[ds.length-1]);if(x){doc.setFillColor(...COL[r.est]);doc.roundedRect(x[0]+.8,y+nl.h/2-1,x[1]-1.6,2,.8,.8,'F')}}
+   y+=nl.h;
+   for(const{a,o}of al){if(y+o.h>BOT){doc.addPage();header()}grid(y,o.h);const e=a.estado==='cumplida'?'cumplida':actEst(a);draw(o,y,4,false,e==='retrasada'?[110,70,160]:null);
+    const cy=y+o.h/2;doc.setFillColor(...COL[e]);
+    if(!a.inicio&&a.fin){const i=gIdx(days,a.fin,-1);const cx=GX+i*dw+dw/2,s2=2;doc.triangle(cx-s2,cy,cx,cy-s2,cx+s2,cy,'F');doc.triangle(cx-s2,cy,cx,cy+s2,cx+s2,cy,'F')}
+    else if(a.inicio){const x=xs(a.inicio,a.fin||a.inicio);if(x)doc.roundedRect(x[0]+.8,cy-2,x[1]-1.6,4,1.3,1.3,'F')}
+    y+=o.h}}
+  // leyenda
+  let lx=M,ly=PH-9;doc.setFontSize(7);doc.setFont('helvetica','normal');
+  const it=(c,txt,thin)=>{doc.setFillColor(...c);doc.roundedRect(lx,ly-(thin?1.8:2.6),7,thin?1.6:3.4,.7,.7,'F');doc.setTextColor(70);doc.text(txt,lx+9,ly);lx+=11+doc.getTextWidth(txt)};
+  it(COL.sin_iniciar,'Sin iniciar');it(COL.en_proceso,'En proceso');it(COL.retrasada,'Vencida');it(COL.cumplida,'Cumplida');it([150,150,145],'Barra fina = periodo total de la nota',true);
+  doc.setFillColor(150,150,145);doc.triangle(lx+1,ly-1,lx+3,ly-3,lx+5,ly-1,'F');doc.triangle(lx+1,ly-1,lx+3,ly+1,lx+5,ly-1,'F');doc.text('Hito sin fecha de inicio',lx+7,ly);lx+=11+doc.getTextWidth('Hito sin fecha de inicio');
+  doc.setDrawColor(...PRI);doc.setLineWidth(.4);doc.line(lx+2,ly-3,lx+2,ly+1);doc.text('Hoy',lx+4.5,ly);
+  await dl.save({filename:`gantt_${d0}.pdf`,data:new Uint8Array(doc.output('arraybuffer'))});toast('PDF del Gantt listo');
+ }catch(e){if(e&&e.code==='declined'){}else{console.error(e);toast('No se pudo generar el PDF aquí. Intenta desde el navegador de la computadora.')}}finally{btn.innerHTML=old}}
 function avance(rows){
  const by=new Map();const bump=(k,e)=>{if(!by.has(k))by.set(k,{sin_iniciar:0,en_proceso:0,retrasada:0,cumplida:0,t:0});const o=by.get(k);o[e]++;o.t++};
  for(const r of rows)for(const a of r.list){const e=actEst(a);bump('Todo el equipo',e);const rs=respsOf(a,r.n);(rs.length?rs:['Sin asignar']).forEach(k=>bump(k,e))}
@@ -547,7 +575,7 @@ const EST_T={'':'Todas las notas',hoy:'Notas que vencen hoy',retrasada:'Notas ve
 function setTitle(searching){
  const h=$('#h1'),l=$('#lede');
  if(st.sec==='ana'){h.innerHTML='Análisis del equipo';l.textContent='Reprogramaciones, carga de trabajo y cumplimiento por persona. Se calcula con todas las notas, sin filtros.';return}
- if(st.sec==='mis'){h.innerHTML=st.yo?`Mis tareas · <span class="hl1">${esc(st.yo)}</span>`:'Mis tareas';l.textContent='Tus actividades como responsable o ejecutora, ordenadas por urgencia. Marca la casilla para darla por cumplida.';return}
+ if(st.sec==='mis'){h.innerHTML=st.yo?`Mis tareas · <span class="hl1">${esc(st.yo)}</span>`:'Mis tareas';l.textContent='Tus actividades como responsable o ejecutora, ordenadas por urgencia. Marca la casilla para darla por cumplida o cambia su estado en el selector de cada tarea.';return}
  let t=esc(EST_T[st.est]||'Notas');
  if(st.resp)t+=` de <span class="hl1">${esc(st.resp)}</span>`;
  if(st.mem)t+=` · tareas de <span class="hl1">${esc(st.mem)}</span>`;
@@ -556,6 +584,7 @@ function setTitle(searching){
  const bits=[];if(st.per==='semana')bits.push(st.ws===monday(T())?'esta semana':'semana del '+fmtL(st.ws)+' al '+fmtL(add(st.ws,6)));else bits.push('todas las fechas');
  if(st.resp&&st.fActs)bits.push('solo sus actividades');if(searching)bits.push('búsqueda en todas las semanas');if(st.compact&&st.vis!=='gantt')bits.push('vista compacta');
  l.textContent='Mostrando '+bits.join(' · ')+'.'}
+const recent=new Set();
 function myActs(){const me=st.yo;if(!me)return[];const qs=norm(st.q).split(/\s+/).filter(Boolean);const out=[];
  for(const a of acts.values()){const n=notes.get(a.noteId);if(!n)continue;if(!(respsOf(a,n).includes(me)||ejOf(a).includes(me)))continue;
   if(qs.length&&!qs.every(w=>norm(a.texto+' '+n.titulo).includes(w)))continue;out.push({a,n})}return out}
@@ -564,7 +593,7 @@ function timeline(G,row){
  const dates=[...new Set([t,...Object.keys(byD)])].sort();
  const lbl=d=>{const dd=D(d);const base=`${DOW[dd.getUTCDay()]} ${dd.getUTCDate()} ${MES[dd.getUTCMonth()]}.`;const k=diff(t,d);return k===0?['Hoy',base]:k===1?['Mañana',base]:k<7?[DOW[dd.getUTCDay()].replace(/^./,c=>c.toUpperCase()),`${dd.getUTCDate()} ${MES[dd.getUTCMonth()]}.`]:[base.replace(/^./,c=>c.toUpperCase()),(w=>w<=0?'esta semana':w===1?'próxima semana':'en '+w+' semanas')(diff(monday(t),monday(d))/7)]};
  let H='<div class="tln">';
- if(G.venc.length)H+=`<div class="tn venc"><div class="td"><b>Vencidas</b><small>${G.venc.length} pendiente${G.venc.length>1?'s':''}</small></div><div class="tdot"></div><div class="tc">${G.venc.map(row).join('')}</div></div>`;
+ if(G.venc.length)H+=`<div class="tn venc"><div class="td"><b>Vencidas</b><small>${(k=>k+' pendiente'+(k===1?'':'s'))(G.venc.filter(x=>x.a.estado!=='cumplida').length)}</small></div><div class="tdot"></div><div class="tc">${G.venc.map(row).join('')}</div></div>`;
  let lastW='';
  for(const d of dates){const w=monday(d);if(lastW&&w!==lastW)H+=`<div class="tw">Semana del ${fmtL(w)}</div>`;lastW=w;
   const[a,b]=lbl(d);const L=byD[d]||[];const hol=fm[d];
@@ -580,16 +609,16 @@ function renderMis(){
  const bindYo=()=>{$('#yoSel').onchange=e=>{st.yo=e.target.value;saveUI();render(true)};$('#misv').onclick=e=>{const b=e.target.closest('button');if(b){st.misv=b.dataset.m;saveUI();render(true)}}};
  if(!st.yo){o.innerHTML=pick+'<div class="empty">Elige tu nombre para ver tus tareas.</div>';$('#cnt').textContent='';bindYo();return}
  const L=myActs(),t=T();const G={venc:[],hoy:[],sem:[],mas:[],sin:[],ok:[]};
- for(const x of L){const a=x.a;if(a.estado==='cumplida'){if(!a.completadoEl||diff(a.completadoEl,t)<=14)G.ok.push(x);continue}
+ for(const x of L){const a=x.a;if(a.estado==='cumplida'&&!recent.has(a.id)){if(!a.completadoEl||diff(a.completadoEl,t)<=14)G.ok.push(x);continue}
   if(!a.fin)G.sin.push(x);else if(a.fin<t)G.venc.push(x);else if(a.fin===t)G.hoy.push(x);else if(diff(t,a.fin)<=7)G.sem.push(x);else G.mas.push(x)}
  const by=(x,y)=>String(x.a.fin||'9').localeCompare(String(y.a.fin||'9'));Object.values(G).forEach(g=>g.sort(by));G.ok.reverse();
  const row=({a,n})=>{const late=actLate(a),e=actEst(a),rs=respsOf(a,n),ej=ejOf(a);
   return`<div class="mt${a.estado==='cumplida'?' done':''}" data-a="${esc(a.id)}"><input type="checkbox" data-f="chk"${a.estado==='cumplida'?' checked':''}${dis()} aria-label="Marcar como cumplida">
   <div class="mtx"><div class="mtt">${hl(a.texto||'(sin texto)')}</div><button class="mtn" data-open="${esc(n.id)}">${esc(n.titulo||'(sin título)')}</button>
-  <div class="mtm">${a.estado==='cumplida'?`<label class="cel">Cumplida el <input type="date" data-f="completadoEl" value="${esc(a.completadoEl||'')}" max="${T()}"${dis()} aria-label="Fecha en que se cumplió"></label>${actLate(a)?`<span class="lt">${actLate(a)} d de atraso al cumplir</span>`:'<span>a tiempo</span>'}`:a.fin?`<span>Vence ${fmt(a.fin)}</span>`:'<span>Sin fecha</span>'}${late&&a.estado!=='cumplida'?`<span class="lt">${late} d de atraso</span>`:''}<span>${rs.includes(st.yo)?'Responsable':'Ejecuta'}${rs.length>1||ej.length>(ej.includes(st.yo)?1:0)?' con '+esc([...rs,...ej].filter(z=>z!==st.yo).join(', ')):''}</span></div></div>
-  <span class="pill s-${e}"><i class="dot bg s-${e}"></i>${EST[e]}</span></div>`};
+  <div class="mtm">${a.estado==='cumplida'?`<span class="cdq">Cumplida <button data-cd="0" aria-pressed="${a.completadoEl===T()}"${dis()}>Hoy</button><button data-cd="-1" aria-pressed="${a.completadoEl===add(T(),-1)}"${dis()}>Ayer</button><input type="date" data-f="completadoEl" value="${esc(a.completadoEl||'')}" max="${T()}"${dis()} aria-label="Otra fecha de cumplimiento"></span>${actLate(a)?`<span class="lt">${actLate(a)} d de atraso al cumplir</span>`:'<span>a tiempo</span>'}`:a.fin?`<span>Vence ${fmt(a.fin)}</span>`:'<span>Sin fecha</span>'}${late&&a.estado!=='cumplida'?`<span class="lt">${late} d de atraso</span>`:''}<span>${rs.includes(st.yo)?'Responsable':'Ejecuta'}${rs.length>1||ej.length>(ej.includes(st.yo)?1:0)?' con '+esc([...rs,...ej].filter(z=>z!==st.yo).join(', ')):''}</span></div></div>
+  <div class="mts s-${a.estado==='cumplida'?'cumplida':e==='retrasada'?'retrasada':a.estado||'sin_iniciar'}"><select data-f="estado"${dis()} aria-label="Estado de la actividad">${['sin_iniciar','en_proceso','cumplida'].map(k=>`<option value="${k}"${(a.estado||'sin_iniciar')===k?' selected':''}>${EST[k]}</option>`).join('')}</select>${e==='retrasada'?'<span class="vt">Vencida</span>':''}</div></div>`};
  const sec=(k,tt,cls)=>G[k].length?`<section class="mg ${cls||''}"><h3>${tt} <b>${G[k].length}</b></h3>${G[k].map(row).join('')}</section>`:'';
- const pend=G.venc.length+G.hoy.length+G.sem.length+G.mas.length+G.sin.length;
+ const pend=[...G.venc,...G.hoy,...G.sem,...G.mas,...G.sin].filter(x=>x.a.estado!=='cumplida').length;
  if(st.misv==='tl'){o.innerHTML=pick+timeline(G,row);$('#cnt').textContent=`${pend} pendiente${pend===1?'':'s'}`;bindYo();return}
  o.innerHTML=pick+(pend||G.ok.length?sec('venc','Vencidas','v')+sec('hoy','Vencen hoy','h')+sec('sem','Próximos 7 días')+sec('mas','Más adelante')+sec('sin','Sin fecha')+(G.ok.length?`<details class="mg ok"><summary><h3>Cumplidas en las últimas 2 semanas <b>${G.ok.length}</b></h3></summary>${G.ok.map(row).join('')}</details>`:''):'<div class="empty">No tienes tareas asignadas.</div>');
  $('#cnt').textContent=`${pend} pendiente${pend===1?'':'s'}`;
@@ -731,8 +760,8 @@ out.addEventListener('change',e=>{
   if(f==='rspx'){const v=[...row.querySelectorAll('[data-f=rspx]:checked')].map(x=>x.value);const n=notes.get(a.noteId);patchAct(id,{resp:v});const d=row.querySelector('.rsd'),s=d.querySelector('summary');
    if(v.length)s.textContent=v.join(', ');else s.innerHTML=n&&n.resp?`<span class="inh">${esc(n.resp)}</span>`:'Sin asignar';d.classList.toggle('on',!!v.length);return}
   if(f==='ejx'){const v=[...row.querySelectorAll('[data-f=ejx]:checked')].map(x=>x.value);p={ejecuta:v};const s=row.querySelector('.ejd:not(.rsd) summary');s.textContent=v.length?v.join(', '):'—';row.querySelector('.ejd:not(.rsd)').classList.toggle('on',!!v.length);patchAct(id,p);return}
-  if(f==='chk')p=t.checked?{estado:'cumplida',completadoEl:t0}:{estado:'en_proceso',completadoEl:null};
-  else if(f==='estado')p={estado:t.value,completadoEl:t.value==='cumplida'?(a.completadoEl||t0):null};
+  if(f==='chk'){p=t.checked?{estado:'cumplida',completadoEl:t0}:{estado:'en_proceso',completadoEl:null};if(t.checked)recent.add(id)}
+  else if(f==='estado'){p={estado:t.value,completadoEl:t.value==='cumplida'?(a.completadoEl||t0):null};if(t.value==='cumplida')recent.add(id)}
   else if((f==='inicio'||f==='fin')&&isHol(t.value)){const x=ferMap()[t.value];toast(`${fmt(t.value)} es ${x.t==='no laborable'?'día no laborable':'feriado'} (${x.n}). Elige otro día.`);t.value=a[f]||'';return}
   else if(f==='inicio'){p={inicio:t.value};if(a.fin&&t.value>a.fin)p.fin=t.value}
   else if(f==='fin'){p={fin:t.value};if(!a.finOriginal)p.finOriginal=t.value;if(a.inicio&&t.value&&t.value<a.inicio)p.inicio=t.value}
@@ -751,6 +780,7 @@ out.addEventListener('click',e=>{
  else if(b.dataset.delnote)confirmDel(b.dataset.delnote);
  else if(b.dataset.up){upTarget=b.dataset.up;$('#file').value='';$('#file').click()}
  else if(b.dataset.open){openNote(b.dataset.open)}
+ else if(b.dataset.cd!=null){const r=b.closest('[data-a]');if(r&&acts.get(r.dataset.a)){patchAct(r.dataset.a,{completadoEl:add(T(),+b.dataset.cd)});render(true)}}
  else if('new'in b.dataset&&b.tagName==='BUTTON'&&!b.dataset.addm)newNote();
 });
 }
